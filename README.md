@@ -16,18 +16,33 @@ Mathématiquement, c'est le **problème du voyageur de commerce (TSP)**, NP-diff
 
 ## Structure du dépôt
 
+Le code est organisé **en couches** : chaque dossier a un seul rôle et ne
+dépend que des couches en dessous. Tout est expliqué dans
+[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), avec un tableau « où mettre mon code ? ».
+
 ```
 busmalin/
 ├── backend/
-│   ├── engine/          # Moteur d'algorithmes (Python pur, aucune dépendance web)
-│   ├── api/             # API FastAPI                       (Ihssane)
-│   ├── db/              # Base de données SQLite            (Yahya)
-│   ├── tests/           # Tests pytest
+│   ├── app/
+│   │   ├── domain/        # 4. Les objets du problème (Scenario, Solution…)
+│   │   ├── algorithms/    # 3. Les algorithmes, fonctions pures
+│   │   ├── repositories/  # 3. Lire / écrire les données (JSON, puis SQLite)
+│   │   ├── services/      # 2. Les cas d'utilisation (résoudre, comparer)
+│   │   ├── api/           # 1. Routes FastAPI                (Ihssane)
+│   │   └── cli.py         # 1. Ligne de commande
+│   ├── scripts/           # Outils ponctuels (export des solutions)
+│   ├── tests/             # Tests, rangés comme app/
 │   └── requirements.txt
-├── frontend/            # Interface React + Vite + Tailwind (Yahya, générée par IA)
-├── data/scenarios/      # Scénarios d'exemple au format JSON
-├── notebooks/           # Évaluation et graphiques           (Sdaq)
-└── docs/                # Contrat de données, consignes, rapport
+├── frontend/src/
+│   ├── pages/             # Écrans complets
+│   ├── components/        # Affichage (props seulement)
+│   ├── hooks/             # Logique avec état réutilisable
+│   ├── services/          # D'où viennent les données
+│   ├── utils/             # Fonctions pures
+│   └── constants/         # Libellés, couleurs
+├── data/scenarios/        # Scénarios d'exemple au format JSON
+├── notebooks/             # Évaluation et graphiques         (Sdaq)
+└── docs/                  # Architecture, contrat de données, consignes
 ```
 
 ## Lancer le projet
@@ -39,8 +54,8 @@ cd backend
 python -m venv .venv
 # Windows : .venv\Scripts\activate      macOS / Linux : source .venv/bin/activate
 pip install -r requirements.txt
-python -m pytest              # lance tous les tests
-python -m engine.demo         # compare les algorithmes sur le scénario d'exemple
+python -m pytest              # lance tous les tests (dont la règle des couches)
+python -m app.cli niveau2     # compare les algorithmes sur un scénario d'exemple
 ```
 
 ### Frontend (interface)
@@ -62,4 +77,4 @@ npm run dev                   # puis ouvrir http://localhost:5173
 
 Le front-end est généré par un assistant IA sous la responsabilité de Yahya
 (consignes dans [`docs/front/CONSIGNES_FRONT.md`](docs/front/CONSIGNES_FRONT.md)).
-Les algorithmes du dossier `backend/engine/` sont écrits et expliqués par l'équipe.
+Les algorithmes du dossier `backend/app/algorithms/` sont écrits et expliqués par l'équipe.

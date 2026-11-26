@@ -41,10 +41,11 @@ pour pouvoir régénérer un écran, et pour la section « usage de l'IA » du r
 > Panneau latéral : choix du niveau, liste des algorithmes avec distance, écart à l'optimum, nombre
 > d'essais et temps, badge « optimal » ou « approché » ; option pour superposer deux trajets ;
 > bouton « Lancer le bus » qui anime une icône de bus le long du trajet et numérote les maisons dans
-> l'ordre de passage. Pas de bibliothèque d'interface externe. Composants séparés : `Grid`, `AlgoPanel`.
+> l'ordre de passage. Pas de bibliothèque d'interface externe. Respecter les couches de `docs/ARCHITECTURE.md` : page `GamePage`, composants d'affichage (`Grid`, `AlgoPanel`, `LevelPicker`, `Legend`, `BusControls`), hook `useBusAnimation`, données uniquement via `services/scenarioService.js`.
 
 ## Journal
 
 | Date | Écran | Demande | Retouches à la main |
 |---|---|---|---|
 | 26/11/2026 | Jeu (v0) | Consigne ci-dessus | Données d'exemple branchées sur `data/scenarios/` en attendant l'API |
+| 26/11/2026 | Jeu (v0) | Réorganiser le code en couches (pages, components, hooks, services, utils, constants) | Aucune : comportement identique, vérifié par capture |

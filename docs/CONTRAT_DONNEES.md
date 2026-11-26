@@ -39,7 +39,7 @@ Liste de listes `(N+1) × (N+1)` de nombres ; `D[i][j]` = longueur du plus court
 
 ## 4. Solution renvoyée par un solveur
 
-Classe `engine.common.Solution`, sérialisée en JSON par `to_dict()` :
+Classe `app.domain.models.Solution`, sérialisée en JSON par `to_dict()` :
 
 ```json
 {
@@ -65,10 +65,10 @@ Classe `engine.common.Solution`, sérialisée en JSON par `to_dict()` :
 |---|---|---|---|
 | GET | `/levels` | — | liste des niveaux |
 | POST | `/scenarios` | `{ level }` ou `{ n_students, size, seed }` | scénario (§2) |
-| POST | `/solve` | `{ scenario, algorithm }` | solution (§4) + `path` : liste de cases `[x, y]` du trajet complet |
+| POST | `/solve` | `{ scenario_id, algorithm }` | solution (§4) + `path` : liste de cases `[x, y]` du trajet complet |
 | POST | `/evaluate` | `{ scenario, player_order }` | `{ player_length, ai_length, score, stars }` |
 | POST | `/scores` | `{ pseudo, level, score }` | score enregistré |
 | GET | `/leaderboard?level=` | — | 10 meilleurs scores |
 
-Noms d'algorithmes acceptés par `/solve` : voir `engine.solvers.SOLVERS`
+Noms d'algorithmes acceptés par `/solve` : voir `app.algorithms.registry.SOLVERS`
 (`plus_proche_voisin`, `force_brute`, puis `two_opt` et `recuit_simule` quand Sdaq les ajoute).
