@@ -44,13 +44,15 @@ function Bus({ x, y }) {
  * Grille du quartier en SVG.
  * routes : [{ key, cells, color, dashed }] — le premier trajet est celui que suit le bus.
  * t : position du bus (indice de case, décimal) ou null si pas d'animation.
+ * Mode Défi : onStudentClick(id) rend les maisons cliquables, done = élèves déjà récupérés,
+ * busCell = case [x, y] où le bus est arrêté.
  */
-export default function Grid({ scenario, routes, ranks, arrivals, t }) {
+export default function Grid({ scenario, routes = [], ranks, arrivals = {}, t = null, onStudentClick, done, busCell }) {
   const { size, obstacles, school, students } = scenario
   const px = size * CELL
   const main = routes[0]
   const animating = t !== null && main
-  const bus = animating ? busPosition(main.cells, t) : null
+  const bus = animating ? busPosition(main.cells, t) : busCell ? center(busCell) : null
 
   return (
     <svg
@@ -108,10 +110,28 @@ export default function Grid({ scenario, routes, ranks, arrivals, t }) {
       {/* Maisons des élèves */}
       {students.map((s) => {
         const [cx, cy] = center([s.x, s.y])
-        const picked = animating && arrivals[s.id] !== undefined && t >= arrivals[s.id]
+        const picked = (animating && arrivals[s.id] !== undefined && t >= arrivals[s.id]) || done?.has(s.id)
         const rank = ranks?.[s.id]
+        const clickable = onStudentClick && !done?.has(s.id)
+        const interactive = clickable
+          ? {
+              role: 'button',
+              tabIndex: 0,
+              'aria-label': `Aller chercher l'élève ${s.id}`,
+              onClick: () => onStudentClick(s.id),
+              onKeyDown: (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault()
+                  onStudentClick(s.id)
+                }
+              },
+              // Survol et focus clavier visibles sur le cercle de la maison (le 1er cercle est la zone de clic)
+              className: 'cursor-pointer outline-none [&:hover>circle:nth-of-type(2)]:fill-bus-soft [&:focus-visible>circle:nth-of-type(2)]:[stroke-width:5] [&:focus-visible>circle:nth-of-type(2)]:[stroke:var(--color-player)]',
+            }
+          : {}
         return (
-          <g key={s.id}>
+          <g key={s.id} {...interactive}>
+            {clickable && <circle cx={cx} cy={cy} r={CELL / 2} fill="transparent" />}
             <circle cx={cx} cy={cy} r={13} fill={picked ? '#D1FAE5' : '#FFFFFF'}
               stroke={picked ? 'var(--color-route-a)' : 'var(--color-navy)'} strokeWidth="2.5" />
             <text x={cx} y={cy + 4.5} textAnchor="middle" fontSize="13" fontWeight="700" fill="var(--color-navy)">

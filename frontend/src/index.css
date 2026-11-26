@@ -6,8 +6,11 @@
   --color-bus: #F2A900;
   --color-bus-soft: #FFF4D6;
   --color-road: #EEF1F5;
-  --color-route-a: #059669;
-  --color-route-b: #7C3AED;
+  --color-route-a: #059669;   /* plus proche voisin */
+  --color-route-b: #7C3AED;   /* force brute */
+  --color-route-c: #2563EB;   /* 2-opt */
+  --color-route-d: #DB2777;   /* recuit simulé */
+  --color-player: #EA580C;    /* trajet du joueur */
 }
 
 body {

@@ -23,12 +23,12 @@ pour pouvoir régénérer un écran, et pour la section « usage de l'IA » du r
 
 | Écran | Contenu | Version |
 |---|---|---|
-| Jeu (v0) | Grille du quartier, choix de l'algorithme, trajet de l'IA, comparaison des algorithmes, animation du bus | v0, semaine 1-2 |
-| Mode Défi | Le joueur clique sur les maisons dans l'ordre, distance en direct, bouton Annuler, comparaison avec l'IA | v1, semaine 3 |
-| Résultats | Trajets joueur / IA superposés, score, étoiles, message pédagogique | v1, semaine 4 |
-| Accueil et niveaux | Règles, choix du niveau, déblocage progressif | v1, semaine 4 |
-| Classement | Pseudo et score par niveau | v1, semaine 4 |
-| Comment ça marche ? | Une fiche courte par algorithme | v1, semaine 4 |
+| Observer l'IA (ex-Jeu v0) | Grille du quartier, choix de l'algorithme, trajets calculés en direct, superposition, animation du bus, mode Équitable | `ObservePage` · fait |
+| Mode Défi | Le joueur clique sur les maisons dans l'ordre, distance en direct, Annuler / Recommencer | `PlayPage` · fait |
+| Résultats | Trajets joueur / IA superposés, score, étoiles, message pédagogique, enregistrement du score | `ResultsPage` · fait |
+| Accueil et niveaux | Règles, choix du niveau, déblocage progressif (1 étoile au niveau précédent) | `HomePage` · fait |
+| Classement | 10 meilleurs pseudos et scores par niveau | `LeaderboardPage` · fait |
+| Comment ça marche ? | Explosion de N!, BFS / A* mesurés en direct, fiches des 4 algorithmes, score, éthique | `LearnPage` · fait |
 
 ## Consigne de l'écran « Jeu » (v0)
 
@@ -49,3 +49,4 @@ pour pouvoir régénérer un écran, et pour la section « usage de l'IA » du r
 |---|---|---|---|
 | 26/11/2026 | Jeu (v0) | Consigne ci-dessus | Données d'exemple branchées sur `data/scenarios/` en attendant l'API |
 | 26/11/2026 | Jeu (v0) | Réorganiser le code en couches (pages, components, hooks, services, utils, constants) | Aucune : comportement identique, vérifié par capture |
+| 26/11/2026 | v1 complète | Écrans Défi, Résultats, Accueil, Classement, Comprendre ; données via l'API (`services/api.js`) | Navigation par l'adresse (`useHashRoute`) sans bibliothèque ; maisons cliquables au clavier ; vérifié par captures ordinateur et mobile (375 px) |

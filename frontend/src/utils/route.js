@@ -28,8 +28,17 @@ export function arrivalIndexes(order, paths) {
 /** Rang de passage de chaque élève : { idEleve: 1, ... }. */
 export function visitRanks(order) {
   const ranks = {}
-  order.slice(1, -1).forEach((id, i) => { ranks[id] = i + 1 })
+  order.slice(1).forEach((id, i) => {
+    if (id !== 0) ranks[id] = i + 1
+  })
   return ranks
+}
+
+/** Longueur d'un trajet (complet ou en cours) avec la matrice de distances. */
+export function tourLength(order, matrix) {
+  let total = 0
+  for (let k = 0; k < order.length - 1; k++) total += matrix[order[k]][order[k + 1]]
+  return total
 }
 
 /** Nombre de trajets possibles pour n élèves (n!), formaté en français. */
@@ -38,3 +47,6 @@ export function factorialLabel(n) {
   for (let i = 2n; i <= BigInt(n); i++) f *= i
   return f.toLocaleString('fr-FR')
 }
+
+/** « 1 élève », « 3 élèves »… */
+export const plural = (n, word) => `${n} ${word}${n > 1 ? 's' : ''}`

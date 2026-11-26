@@ -6,7 +6,8 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
-    // Autorise la lecture des scénarios d'exemple dans ../data (en attendant l'API)
-    fs: { allow: ['..'] },
+    // En développement, les appels à /api sont transmis à l'API Python (uvicorn sur le port 8000).
+    // En production, l'API sert elle-même l'interface : même adresse, aucun réglage.
+    proxy: { '/api': 'http://localhost:8000' },
   },
 })
