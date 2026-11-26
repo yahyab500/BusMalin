@@ -1,0 +1,3 @@
+# Dépendances du backend
+# Ajoutez ici vos bibliothèques (ex. fastapi, uvicorn, sqlalchemy) avec leur version.
+pytest==9.1.1
