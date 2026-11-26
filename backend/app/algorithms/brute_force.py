@@ -27,20 +27,20 @@ from __future__ import annotations
 import time
 from itertools import permutations
 
-from app.domain.models import SCHOOL, Solution, Step
+from app.domain.models import SCHOOL, Matrix, Solution, Step
 
-from .tour import MatrixLike, n_students, validate_matrix
+from .tour import n_students, validate_matrix
 
 NAME = "force_brute"
 MAX_STUDENTS = 9
 
 
-def is_symmetric(D: MatrixLike) -> bool:
+def is_symmetric(D: Matrix) -> bool:
     return all(D[i][j] == D[j][i] for i in range(len(D)) for j in range(i + 1, len(D)))
 
 
 def brute_force(
-    D: MatrixLike,
+    D: Matrix,
     exploit_symmetry: bool = False,
     max_students: int = MAX_STUDENTS,
     record_steps: bool = True,

@@ -12,11 +12,10 @@ from __future__ import annotations
 
 from typing import Callable
 
-from app.domain.models import Solution
+from app.domain.models import Matrix, Solution
 
 from .brute_force import MAX_STUDENTS, brute_force
 from .nearest_neighbor import nearest_neighbor
-from .tour import MatrixLike
 
 SOLVERS: dict[str, Callable[..., Solution]] = {
     "plus_proche_voisin": nearest_neighbor,
@@ -40,7 +39,7 @@ def can_solve(algorithm: str, n_students: int) -> bool:
     return limit is None or n_students <= limit
 
 
-def solve(algorithm: str, D: MatrixLike, **options) -> Solution:
+def solve(algorithm: str, D: Matrix, **options) -> Solution:
     """Lance l'algorithme ``algorithm`` sur la matrice ``D``."""
     try:
         solver = SOLVERS[algorithm]

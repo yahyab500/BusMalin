@@ -3,7 +3,6 @@ import math
 import pytest
 
 from app.algorithms.tour import is_valid_tour, tour_length, validate_matrix
-from app.domain.models import Solution
 
 # Carré de côté 1 : école en (0,0), élèves en (1,0), (1,1), (0,1)
 SQUARE = [
@@ -45,9 +44,3 @@ def test_validate_matrix_accepte_une_matrice_correcte():
 def test_validate_matrix_refuse_les_matrices_invalides(matrix, message):
     with pytest.raises(ValueError, match=message):
         validate_matrix(matrix)
-
-
-def test_solution_to_dict():
-    s = Solution(algorithm="test", order=[0, 1, 0], length=2)
-    d = s.to_dict()
-    assert d["order"] == [0, 1, 0] and d["steps"] == [] and d["exact"] is False

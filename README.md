@@ -16,34 +16,39 @@ Mathématiquement, c'est le **problème du voyageur de commerce (TSP)**, NP-diff
 
 ## Structure du dépôt
 
-Le code est organisé **en couches** : chaque dossier a un seul rôle et ne
-dépend que des couches en dessous. Tout est expliqué dans
-[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), avec un tableau « où mettre mon code ? ».
+Le code est organisé **en couches** : chaque couche n'utilise que les couches
+situées en dessous d'elle (un algorithme ne lit jamais de fichier, le domaine
+n'importe rien).
 
 ```
 busmalin/
 ├── backend/
 │   ├── app/
-│   │   ├── domain/        # 4. Les objets du problème (Scenario, Solution…)
-│   │   ├── algorithms/    # 3. Les algorithmes, fonctions pures
-│   │   ├── repositories/  # 3. Lire / écrire les données (JSON, puis SQLite)
-│   │   ├── services/      # 2. Les cas d'utilisation (résoudre, comparer)
-│   │   ├── api/           # 1. Routes FastAPI                (Ihssane)
-│   │   └── cli.py         # 1. Ligne de commande
-│   ├── scripts/           # Outils ponctuels (export des solutions)
-│   ├── tests/             # Tests, rangés comme app/
+│   │   ├── cli.py                 # 4. Présentation : ligne de commande (plus tard : api/)
+│   │   ├── services/              # 3. Cas d'utilisation : résoudre, comparer
+│   │   ├── algorithms/            # 2. Calculs purs : plus proche voisin, force brute…
+│   │   ├── repositories/          # 2. Lire / écrire les fichiers de data/scenarios
+│   │   └── domain/                # 1. Objets partagés : Solution, Step
+│   ├── tests/
 │   └── requirements.txt
 ├── frontend/src/
-│   ├── pages/             # Écrans complets
-│   ├── components/        # Affichage (props seulement)
-│   ├── hooks/             # Logique avec état réutilisable
-│   ├── services/          # D'où viennent les données
-│   ├── utils/             # Fonctions pures
-│   └── constants/         # Libellés, couleurs
-├── data/scenarios/        # Scénarios d'exemple au format JSON
-├── notebooks/             # Évaluation et graphiques         (Sdaq)
-└── docs/                  # Architecture, contrat de données, consignes
+│   ├── pages/                     # Écrans complets
+│   ├── components/                # Affichage (props seulement)
+│   ├── hooks/                     # Logique avec état réutilisable
+│   ├── services/                  # D'où viennent les données
+│   ├── utils/                     # Fonctions pures
+│   └── constants/                 # Libellés, couleurs
+├── data/scenarios/                # Scénarios d'exemple au format JSON
+└── docs/                          # Contrat de données, consignes du front-end
 ```
+
+### Ajouter un algorithme
+
+1. Créer `backend/app/algorithms/mon_algo.py` avec une fonction `mon_algo(D, record_steps=True) -> Solution`.
+2. L'ajouter dans `SOLVERS` et `LABELS` de `backend/app/algorithms/registry.py`.
+3. Écrire ses tests dans `backend/tests/algorithms/test_mon_algo.py`.
+
+Le service et la ligne de commande le proposent alors automatiquement.
 
 ## Lancer le projet
 
@@ -54,8 +59,9 @@ cd backend
 python -m venv .venv
 # Windows : .venv\Scripts\activate      macOS / Linux : source .venv/bin/activate
 pip install -r requirements.txt
-python -m pytest              # lance tous les tests (dont la règle des couches)
+python -m pytest              # lance tous les tests
 python -m app.cli niveau2     # compare les algorithmes sur un scénario d'exemple
+python -m app.cli --export    # recalcule data/scenarios/*_solutions.json (lus par le front-end)
 ```
 
 ### Frontend (interface)
@@ -76,5 +82,5 @@ npm run dev                   # puis ouvrir http://localhost:5173
 ## Usage de l'IA
 
 Le front-end est généré par un assistant IA sous la responsabilité de Yahya
-(consignes dans [`docs/front/CONSIGNES_FRONT.md`](docs/front/CONSIGNES_FRONT.md)).
+(consignes dans [`docs/CONSIGNES_FRONT.md`](docs/CONSIGNES_FRONT.md)).
 Les algorithmes du dossier `backend/app/algorithms/` sont écrits et expliqués par l'équipe.

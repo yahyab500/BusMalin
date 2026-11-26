@@ -1,7 +1,6 @@
 import pytest
 
 from app.algorithms.tour import is_valid_tour
-from app.domain.models import Distances
 from app.services.solver_service import SolverService
 from tests.helpers import random_points_matrix
 
@@ -12,8 +11,8 @@ class FakeRepository:
     def __init__(self, matrix):
         self.matrix = matrix
 
-    def get_distances(self, scenario_id):
-        return Distances(matrix=self.matrix)
+    def get_matrix(self, scenario_id):
+        return self.matrix
 
 
 def test_resout_avec_lalgorithme_demande():
@@ -36,7 +35,7 @@ def test_compare_ignore_la_force_brute_pour_un_grand_scenario():
 
 @pytest.mark.parametrize("scenario_id", ["niveau1", "niveau2"])
 def test_scenarios_dexemple_du_projet(scenario_id):
-    """Test de bout en bout : vrais fichiers → repository → service → algorithmes."""
+    """De bout en bout : vrais fichiers → repository → service → algorithmes."""
     results = SolverService().compare(scenario_id)
     optimum = results["force_brute"].length
     assert all(s.length >= optimum for s in results.values())

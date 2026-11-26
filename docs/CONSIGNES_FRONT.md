@@ -5,7 +5,7 @@ pour pouvoir régénérer un écran, et pour la section « usage de l'IA » du r
 
 ## Méthode
 
-1. **Contrat d'abord** : les données affichées respectent [`../CONTRAT_DONNEES.md`](../CONTRAT_DONNEES.md).
+1. **Contrat d'abord** : les données affichées respectent [`CONTRAT_DONNEES.md`](CONTRAT_DONNEES.md).
    On fournit toujours à l'IA un exemple de JSON réel (`data/scenarios/`).
 2. **Un composant à la fois** : on demande un composant précis, jamais toute l'application d'un coup.
 3. **Tester puis relire** : chaque écran est lancé, essayé dans tous les cas, puis relu en Pull Request
@@ -41,7 +41,7 @@ pour pouvoir régénérer un écran, et pour la section « usage de l'IA » du r
 > Panneau latéral : choix du niveau, liste des algorithmes avec distance, écart à l'optimum, nombre
 > d'essais et temps, badge « optimal » ou « approché » ; option pour superposer deux trajets ;
 > bouton « Lancer le bus » qui anime une icône de bus le long du trajet et numérote les maisons dans
-> l'ordre de passage. Pas de bibliothèque d'interface externe. Respecter les couches de `docs/ARCHITECTURE.md` : page `GamePage`, composants d'affichage (`Grid`, `AlgoPanel`, `LevelPicker`, `Legend`, `BusControls`), hook `useBusAnimation`, données uniquement via `services/scenarioService.js`.
+> l'ordre de passage. Pas de bibliothèque d'interface externe. Respecter les couches de `frontend/src/` décrites dans le README : page `GamePage`, composants d'affichage (`Grid`, `AlgoPanel`, `LevelPicker`, `Legend`, `BusControls`), hook `useBusAnimation`, données uniquement via `services/scenarioService.js`.
 
 ## Journal
 

@@ -10,19 +10,17 @@ trajet commence et finit par l'école : [0, 3, 1, 2, 0].
 from __future__ import annotations
 
 import math
-from typing import Sequence
+from collections.abc import Sequence
 
-from app.domain.models import SCHOOL
-
-MatrixLike = Sequence[Sequence[float]]
+from app.domain.models import SCHOOL, Matrix
 
 
-def n_students(D: MatrixLike) -> int:
+def n_students(D: Matrix) -> int:
     """Nombre d'élèves représentés dans la matrice (sans compter l'école)."""
     return len(D) - 1
 
 
-def validate_matrix(D: MatrixLike) -> None:
+def validate_matrix(D: Matrix) -> None:
     """Vérifie que la matrice est utilisable par un algorithme, sinon lève ValueError."""
     size = len(D)
     if size == 0:
@@ -41,7 +39,7 @@ def validate_matrix(D: MatrixLike) -> None:
             raise ValueError(f"La distance d'un point à lui-même doit être 0 (point {i}).")
 
 
-def tour_length(order: Sequence[int], D: MatrixLike) -> float:
+def tour_length(order: Sequence[int], D: Matrix) -> float:
     """Longueur totale d'un trajet : somme des distances entre points consécutifs."""
     return sum(D[a][b] for a, b in zip(order, order[1:]))
 

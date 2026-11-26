@@ -19,6 +19,9 @@ frontend/dist/
 # Jupyter
 .ipynb_checkpoints/
 
+# Archives git (transferts de dépôt)
+*.bundle
+
 # Environnement et éditeurs
 .env
 .env.*

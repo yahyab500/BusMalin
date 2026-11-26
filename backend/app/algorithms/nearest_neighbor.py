@@ -17,14 +17,14 @@ from __future__ import annotations
 
 import time
 
-from app.domain.models import SCHOOL, Solution, Step
+from app.domain.models import SCHOOL, Matrix, Solution, Step
 
-from .tour import MatrixLike, n_students, validate_matrix
+from .tour import n_students, validate_matrix
 
 NAME = "plus_proche_voisin"
 
 
-def nearest_neighbor(D: MatrixLike, record_steps: bool = True) -> Solution:
+def nearest_neighbor(D: Matrix, record_steps: bool = True) -> Solution:
     """Construit un trajet avec la règle du plus proche voisin.
 
     En cas d'égalité de distance, on choisit l'élève de plus petit numéro :
