@@ -1,4 +1,4 @@
-import { ALGORITHMS } from '../data.js'
+import { ALGORITHMS, UNKNOWN_ALGORITHM } from '../constants/algorithms.js'
 
 function Badge({ exact }) {
   return exact ? (
@@ -26,7 +26,7 @@ export default function AlgoPanel({ solutions, selected, onSelect }) {
     <fieldset className="space-y-2">
       <legend className="mb-2 text-sm font-semibold text-navy">Trajet de l'IA</legend>
       {Object.entries(solutions).map(([key, s]) => {
-        const meta = ALGORITHMS[key] ?? { label: key, short: '', color: '#64748B' }
+        const meta = ALGORITHMS[key] ?? UNKNOWN_ALGORITHM
         const gap = best ? ((s.length / best - 1) * 100).toFixed(1) : '0.0'
         const active = key === selected
         return (
