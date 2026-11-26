@@ -1,9 +1,11 @@
-"""Registre des solveurs TSP : un nom → une fonction.
+"""Registre des algorithmes TSP : un nom → une fonction.
 
-L'API (route /solve) et le notebook d'évaluation utilisent ce registre pour
-appeler un algorithme par son nom. Chaque membre ajoute ici son solveur
-(par exemple "two_opt" et "recuit_simule" pour Sdaq). Toute fonction ajoutée doit
-prendre la matrice de distances en premier argument et renvoyer une Solution.
+La couche services utilise ce registre pour lancer un algorithme à partir de
+son nom (celui envoyé par l'interface). Chaque membre ajoute ici son
+algorithme, par exemple "two_opt" et "recuit_simule" pour Sdaq.
+
+Règle : toute fonction ajoutée prend la matrice de distances en premier
+argument et renvoie une Solution (app/domain/models.py).
 """
 
 from __future__ import annotations
@@ -12,9 +14,9 @@ from typing import Callable
 
 from app.domain.models import Solution
 
-from .tour import MatrixLike
-from .brute_force import brute_force
+from .brute_force import MAX_STUDENTS, brute_force
 from .nearest_neighbor import nearest_neighbor
+from .tour import MatrixLike
 
 SOLVERS: dict[str, Callable[..., Solution]] = {
     "plus_proche_voisin": nearest_neighbor,
@@ -25,6 +27,17 @@ LABELS = {
     "plus_proche_voisin": "Plus proche voisin",
     "force_brute": "Force brute",
 }
+
+# Nombre maximal d'élèves accepté par un algorithme (absent = pas de limite)
+MAX_STUDENTS_BY_ALGORITHM = {
+    "force_brute": MAX_STUDENTS,
+}
+
+
+def can_solve(algorithm: str, n_students: int) -> bool:
+    """Vrai si l'algorithme accepte un scénario de n_students élèves en temps raisonnable."""
+    limit = MAX_STUDENTS_BY_ALGORITHM.get(algorithm)
+    return limit is None or n_students <= limit
 
 
 def solve(algorithm: str, D: MatrixLike, **options) -> Solution:
