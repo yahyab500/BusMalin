@@ -37,3 +37,20 @@ class Solution:
 
     def to_dict(self) -> dict:
         return asdict(self)
+
+
+@dataclass
+class Score:
+    """Une partie enregistrée dans le classement."""
+
+    pseudo: str
+    scenario_id: str
+    score: int                   # 100 × distance de l'IA / distance du joueur (100 = aussi bien que l'IA)
+    stars: int                   # 0 à 3 étoiles
+    player_length: float
+    ai_length: float
+    created_at: str = ""         # date ISO, remplie par le repository
+    id: int | None = None
+
+    def to_dict(self) -> dict:
+        return asdict(self)
