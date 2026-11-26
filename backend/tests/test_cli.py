@@ -1,6 +1,7 @@
 import json
 import shutil
 
+from app.algorithms.registry import SOLVERS
 from app.cli import main
 from app.repositories.scenario_repository import DATA_FOLDER, ScenarioRepository
 from app.services.solver_service import SolverService
@@ -20,5 +21,5 @@ def test_export_ecrit_les_solutions_de_chaque_scenario(tmp_path, capsys):
     assert main(["cli", "--export"], service) == 0
 
     saved = json.loads((tmp_path / "niveau1_solutions.json").read_text(encoding="utf-8"))
-    assert set(saved["solutions"]) == {"plus_proche_voisin", "force_brute"}
+    assert set(saved["solutions"]) == set(SOLVERS)
     assert "niveau1_solutions.json" in capsys.readouterr().out

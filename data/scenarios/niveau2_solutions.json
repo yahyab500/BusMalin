@@ -18,7 +18,45 @@
       "length": 68.0,
       "exact": false,
       "explored": 36,
-      "time_ms": 0.018
+      "time_ms": 0.032
+    },
+    "two_opt": {
+      "algorithm": "two_opt",
+      "order": [
+        0,
+        5,
+        6,
+        2,
+        7,
+        3,
+        4,
+        8,
+        1,
+        0
+      ],
+      "length": 58,
+      "exact": false,
+      "explored": 84,
+      "time_ms": 0.046
+    },
+    "recuit_simule": {
+      "algorithm": "recuit_simule",
+      "order": [
+        0,
+        1,
+        8,
+        4,
+        7,
+        3,
+        2,
+        6,
+        5,
+        0
+      ],
+      "length": 58,
+      "exact": false,
+      "explored": 24000,
+      "time_ms": 29.489
     },
     "force_brute": {
       "algorithm": "force_brute",
@@ -37,7 +75,7 @@
       "length": 58,
       "exact": true,
       "explored": 40320,
-      "time_ms": 16.717
+      "time_ms": 12.758
     }
   }
 }

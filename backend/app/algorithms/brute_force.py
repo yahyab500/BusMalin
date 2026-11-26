@@ -29,14 +29,10 @@ from itertools import permutations
 
 from app.domain.models import SCHOOL, Matrix, Solution, Step
 
-from .tour import n_students, validate_matrix
+from .tour import is_symmetric, n_students, validate_matrix
 
 NAME = "force_brute"
 MAX_STUDENTS = 9
-
-
-def is_symmetric(D: Matrix) -> bool:
-    return all(D[i][j] == D[j][i] for i in range(len(D)) for j in range(i + 1, len(D)))
 
 
 def brute_force(

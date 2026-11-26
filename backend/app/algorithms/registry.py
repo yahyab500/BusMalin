@@ -1,8 +1,8 @@
 """Registre des algorithmes TSP : un nom → une fonction.
 
 La couche services utilise ce registre pour lancer un algorithme à partir de
-son nom (celui envoyé par l'interface). Chaque membre ajoute ici son
-algorithme, par exemple "two_opt" et "recuit_simule" pour Sdaq.
+son nom (celui envoyé par l'interface). Pour ajouter un algorithme : une
+ligne dans SOLVERS et une dans LABELS.
 
 Règle : toute fonction ajoutée prend la matrice de distances en premier
 argument et renvoie une Solution (app/domain/models.py).
@@ -16,14 +16,21 @@ from app.domain.models import Matrix, Solution
 
 from .brute_force import MAX_STUDENTS, brute_force
 from .nearest_neighbor import nearest_neighbor
+from .simulated_annealing import simulated_annealing
+from .two_opt import two_opt
 
+# Ordre d'affichage : du plus simple au plus garanti
 SOLVERS: dict[str, Callable[..., Solution]] = {
     "plus_proche_voisin": nearest_neighbor,
+    "two_opt": two_opt,
+    "recuit_simule": simulated_annealing,
     "force_brute": brute_force,
 }
 
 LABELS = {
     "plus_proche_voisin": "Plus proche voisin",
+    "two_opt": "2-opt",
+    "recuit_simule": "Recuit simulé",
     "force_brute": "Force brute",
 }
 

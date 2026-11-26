@@ -1,0 +1,74 @@
+{
+  "scenario_id": "niveau3",
+  "solutions": {
+    "plus_proche_voisin": {
+      "algorithm": "plus_proche_voisin",
+      "order": [
+        0,
+        2,
+        10,
+        6,
+        11,
+        1,
+        5,
+        8,
+        9,
+        3,
+        4,
+        12,
+        7,
+        0
+      ],
+      "length": 78.0,
+      "exact": false,
+      "explored": 78,
+      "time_ms": 0.031
+    },
+    "two_opt": {
+      "algorithm": "two_opt",
+      "order": [
+        0,
+        2,
+        7,
+        12,
+        3,
+        4,
+        9,
+        8,
+        5,
+        1,
+        11,
+        6,
+        10,
+        0
+      ],
+      "length": 72,
+      "exact": false,
+      "explored": 132,
+      "time_ms": 0.056
+    },
+    "recuit_simule": {
+      "algorithm": "recuit_simule",
+      "order": [
+        0,
+        10,
+        6,
+        11,
+        5,
+        1,
+        8,
+        9,
+        4,
+        3,
+        12,
+        7,
+        2,
+        0
+      ],
+      "length": 72,
+      "exact": false,
+      "explored": 36000,
+      "time_ms": 43.968
+    }
+  }
+}

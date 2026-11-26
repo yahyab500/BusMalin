@@ -39,6 +39,11 @@ def validate_matrix(D: Matrix) -> None:
             raise ValueError(f"La distance d'un point à lui-même doit être 0 (point {i}).")
 
 
+def is_symmetric(D: Matrix) -> bool:
+    """Vrai si D[i][j] == D[j][i] partout : c'est le cas sur la grille (on peut rouler dans les deux sens)."""
+    return all(D[i][j] == D[j][i] for i in range(len(D)) for j in range(i + 1, len(D)))
+
+
 def tour_length(order: Sequence[int], D: Matrix) -> float:
     """Longueur totale d'un trajet : somme des distances entre points consécutifs."""
     return sum(D[a][b] for a, b in zip(order, order[1:]))
