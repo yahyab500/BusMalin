@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #1E3A5F;
+  --color-navy-soft: #2C4F7C;
+  --color-bus: #F2A900;
+  --color-bus-soft: #FFF4D6;
+  --color-road: #EEF1F5;
+  --color-route-a: #059669;
+  --color-route-b: #7C3AED;
+}
+
+body {
+  @apply bg-slate-50 text-slate-800 antialiased;
+}
