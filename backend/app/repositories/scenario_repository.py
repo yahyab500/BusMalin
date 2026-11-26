@@ -2,8 +2,8 @@
 
 Fichiers de data/scenarios/ :
     niveau1.json            → le scénario (grille, école, élèves)
-    niveau1_distances.json  → la matrice de distances et les chemins
-    niveau1_solutions.json  → les solutions pré-calculées, lues par le front-end
+    niveau1_distances.json  → la matrice de distances et les chemins (calculés par A*)
+    niveau1_solutions.json  → les solutions pré-calculées (python -m app.cli --export)
 """
 
 from __future__ import annotations
@@ -34,8 +34,23 @@ class ScenarioRepository:
     def get_scenario(self, scenario_id: str) -> dict:
         return self._read(f"{scenario_id}.json")
 
+    def exists(self, scenario_id: str) -> bool:
+        return (self.folder / f"{scenario_id}.json").exists()
+
     def get_matrix(self, scenario_id: str) -> Matrix:
         return self._read(f"{scenario_id}_distances.json")["matrix"]
+
+    def get_distances(self, scenario_id: str) -> dict:
+        """Matrice et chemins : {"matrix": [[...]], "paths": [[[[x, y], ...]]]}."""
+        data = self._read(f"{scenario_id}_distances.json")
+        return {"matrix": data["matrix"], "paths": data["paths"]}
+
+    def save_scenario(self, scenario_id: str, scenario: dict) -> Path:
+        return self._write(f"{scenario_id}.json", scenario)
+
+    def save_distances(self, scenario_id: str, matrix: Matrix, paths: list, note: str = "") -> Path:
+        content = {"scenario_id": self.get_scenario(scenario_id)["id"], "note": note, "matrix": matrix, "paths": paths}
+        return self._write(f"{scenario_id}_distances.json", content, compact=True)
 
     def save_solutions(self, scenario_id: str, solutions: dict[str, Solution]) -> Path:
         """Écrit les solutions (sans les étapes d'animation) dans <id>_solutions.json."""
@@ -46,8 +61,15 @@ class ScenarioRepository:
                 for name, s in solutions.items()
             },
         }
-        path = self.folder / f"{scenario_id}_solutions.json"
-        path.write_text(json.dumps(content, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+        return self._write(f"{scenario_id}_solutions.json", content)
+
+    def _write(self, filename: str, content: dict, compact: bool = False) -> Path:
+        """Écrit un fichier JSON ; ``compact`` sans indentation (fichiers de chemins, très longs)."""
+        self.folder.mkdir(parents=True, exist_ok=True)
+        path = self.folder / filename
+        text = json.dumps(content, ensure_ascii=False, separators=(",", ":")) if compact \
+            else json.dumps(content, ensure_ascii=False, indent=2)
+        path.write_text(text + "\n", encoding="utf-8", newline="\n")
         return path
 
     def _read(self, filename: str) -> dict:

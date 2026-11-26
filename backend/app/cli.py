@@ -4,16 +4,18 @@ Usage (depuis le dossier backend/) :
 
     python -m app.cli               # compare les algorithmes sur niveau2
     python -m app.cli niveau1
+    python -m app.cli --generate    # crée les niveaux manquants et recalcule les distances par A*
     python -m app.cli --export      # recalcule data/scenarios/<id>_solutions.json
 
-L'export sert au front-end v0, qui lit ces solutions pré-calculées en
-attendant la route /solve de l'API.
+Les solutions exportées servent de trace pour le rapport ; l'interface, elle,
+demande les solutions en direct à l'API.
 """
 
 from __future__ import annotations
 
 import sys
 
+from app.services.level_service import LevelService
 from app.services.solver_service import SolverService
 
 
@@ -42,11 +44,20 @@ def export(service: SolverService) -> int:
     return 0
 
 
+def generate(levels: LevelService) -> int:
+    for item in levels.generate():
+        state = "créé" if item["created"] else "existant"
+        print(f"{item['id']} ({state}) : distances recalculées par A*, {item['explored']} cases explorées")
+    return 0
+
+
 def main(argv: list[str], service: SolverService | None = None) -> int:
     service = service or SolverService()
     args = argv[1:]
     if args == ["--export"]:
         return export(service)
+    if args == ["--generate"]:
+        return generate(LevelService(service.repository))
     return compare(service, args[0] if args else "niveau2")
 
 
