@@ -1,0 +1,43 @@
+{
+  "scenario_id": "exemple-niveau2",
+  "solutions": {
+    "plus_proche_voisin": {
+      "algorithm": "plus_proche_voisin",
+      "order": [
+        0,
+        5,
+        6,
+        2,
+        3,
+        4,
+        8,
+        1,
+        7,
+        0
+      ],
+      "length": 68.0,
+      "exact": false,
+      "explored": 36,
+      "time_ms": 0.018
+    },
+    "force_brute": {
+      "algorithm": "force_brute",
+      "order": [
+        0,
+        1,
+        8,
+        3,
+        4,
+        7,
+        2,
+        6,
+        5,
+        0
+      ],
+      "length": 58,
+      "exact": true,
+      "explored": 40320,
+      "time_ms": 16.717
+    }
+  }
+}
