@@ -1,0 +1,7 @@
+# Déploiement sur Render (https://render.com) : « New » → « Blueprint » → choisir ce dépôt.
+services:
+  - type: web
+    name: busmalin
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health

@@ -8,11 +8,35 @@ Mathématiquement, c'est le **problème du voyageur de commerce (TSP)**, NP-diff
 
 ## Équipe
 
-| Membre | Algorithmes | Autres tâches |
+| Membre | Algorithmes à présenter | Autres responsabilités |
 |---|---|---|
-| **Yahya Boujabit** | Plus proche voisin, force brute | Front-end généré par IA, dépôt Git, base de données, déploiement |
+| **Yahya Boujabit** | Plus proche voisin, force brute | Front-end, dépôt Git, base de données des scores, déploiement |
 | **Ihssane Fouah** | BFS, A*, matrice de distances | Grille, générateur de scénarios, API FastAPI, niveaux |
-| **Sdaq Rayane** | 2-opt, recuit simulé | Socle commun et tests, mode Équitable, benchmarks |
+| **Sdaq Rayane** | 2-opt, recuit simulé | Mode Équitable, benchmarks |
+
+## Ce que fait le jeu
+
+| Écran | Contenu |
+|---|---|
+| Accueil | Règles, 4 niveaux (5, 8, 12 et 18 élèves) qui se débloquent avec 1 étoile |
+| Défi | Le joueur clique les maisons dans l'ordre ; distance en direct |
+| Résultats | Score, étoiles, trajet du joueur et trajet de l'IA superposés, enregistrement du score |
+| Observer l'IA | Les 4 algorithmes calculés en direct, comparaison, animation du bus, mode Équitable |
+| Classement | 10 meilleurs scores par niveau (SQLite) |
+| Comment ça marche ? | N!, BFS contre A* mesurés en direct, fiches des algorithmes, éthique |
+
+## Les algorithmes
+
+| Étape | Algorithme | Famille | Fichier |
+|---|---|---|---|
+| Distances sur la grille | BFS | Recherche non informée | `backend/app/algorithms/pathfinding.py` |
+| | A* (Manhattan) | Recherche informée (heuristique) | `backend/app/algorithms/pathfinding.py` |
+| Ordre de passage | Plus proche voisin | Heuristique gloutonne | `backend/app/algorithms/nearest_neighbor.py` |
+| | 2-opt | Recherche locale | `backend/app/algorithms/two_opt.py` |
+| | Recuit simulé | Métaheuristique | `backend/app/algorithms/simulated_annealing.py` |
+| | Force brute | Recherche exhaustive (exacte) | `backend/app/algorithms/brute_force.py` |
+
+Résultats mesurés : [`docs/RESULTATS.md`](docs/RESULTATS.md). Plan du rapport en 10 étapes : [`docs/RAPPORT.md`](docs/RAPPORT.md).
 
 ## Structure du dépôt
 
@@ -24,22 +48,25 @@ n'importe rien).
 busmalin/
 ├── backend/
 │   ├── app/
-│   │   ├── cli.py                 # 4. Présentation : ligne de commande (plus tard : api/)
-│   │   ├── services/              # 3. Cas d'utilisation : résoudre, comparer
-│   │   ├── algorithms/            # 2. Calculs purs : plus proche voisin, force brute…
-│   │   ├── repositories/          # 2. Lire / écrire les fichiers de data/scenarios
-│   │   └── domain/                # 1. Objets partagés : Solution, Step
-│   ├── tests/
+│   │   ├── api/                   # 4. Présentation : API web FastAPI (routes /api/…)
+│   │   ├── cli.py                 # 4. Présentation : ligne de commande
+│   │   ├── services/              # 3. Cas d'utilisation : résoudre, jouer, niveaux, benchmark
+│   │   ├── algorithms/            # 2. Calculs purs : BFS, A*, TSP, générateur, équité
+│   │   ├── repositories/          # 2. Données : fichiers de data/scenarios, base SQLite des scores
+│   │   └── domain/                # 1. Objets partagés : Solution, Score, liste des niveaux
+│   ├── tests/                     # 248 tests automatiques
 │   └── requirements.txt
 ├── frontend/src/
-│   ├── pages/                     # Écrans complets
+│   ├── pages/                     # Écrans complets (Accueil, Défi, Résultats…)
 │   ├── components/                # Affichage (props seulement)
 │   ├── hooks/                     # Logique avec état réutilisable
-│   ├── services/                  # D'où viennent les données
+│   ├── services/                  # Le seul endroit qui appelle l'API
 │   ├── utils/                     # Fonctions pures
-│   └── constants/                 # Libellés, couleurs
-├── data/scenarios/                # Scénarios d'exemple au format JSON
-└── docs/                          # Contrat de données, consignes du front-end
+│   └── constants/                 # Libellés, couleurs, fiches des algorithmes
+├── data/scenarios/                # Les 4 niveaux et leurs distances (JSON)
+├── docs/                          # Contrat de données, résultats, rapport, déploiement
+├── Dockerfile                     # Image de production (API + interface)
+└── render.yaml                    # Déploiement sur Render
 ```
 
 ### Ajouter un algorithme
@@ -47,40 +74,64 @@ busmalin/
 1. Créer `backend/app/algorithms/mon_algo.py` avec une fonction `mon_algo(D, record_steps=True) -> Solution`.
 2. L'ajouter dans `SOLVERS` et `LABELS` de `backend/app/algorithms/registry.py`.
 3. Écrire ses tests dans `backend/tests/algorithms/test_mon_algo.py`.
+4. Lui donner une couleur et une fiche dans `frontend/src/constants/algorithms.js`.
 
-Le service et la ligne de commande le proposent alors automatiquement.
+Le service, l'API, la ligne de commande et l'interface le proposent alors automatiquement.
 
 ## Lancer le projet
 
-### Backend (algorithmes et tests)
+Il faut **Python 3.11 ou plus** et **Node.js 22** (ou 20.19 minimum). Deux terminaux :
+
+### Terminal 1 : l'API (backend)
 
 ```bash
 cd backend
 python -m venv .venv
 # Windows : .venv\Scripts\activate      macOS / Linux : source .venv/bin/activate
 pip install -r requirements.txt
-python -m pytest              # lance tous les tests
-python -m app.cli niveau2     # compare les algorithmes sur un scénario d'exemple
-python -m app.cli --export    # recalcule data/scenarios/*_solutions.json (lus par le front-end)
+python -m pytest                       # lance les 248 tests
+uvicorn app.api.main:app --reload      # API sur http://localhost:8000 (doc : /docs)
 ```
 
-### Frontend (interface)
+### Terminal 2 : l'interface (frontend)
 
 ```bash
 cd frontend
 npm install
-npm run dev                   # puis ouvrir http://localhost:5173
+npm run dev                            # puis ouvrir http://localhost:5173
 ```
+
+En développement, Vite transmet les appels `/api` à l'API du terminal 1.
+
+### Commandes utiles (depuis `backend/`)
+
+```bash
+python -m app.cli niveau2      # compare les algorithmes sur un niveau, dans le terminal
+python -m app.cli --generate   # crée les niveaux manquants et recalcule les distances par A*
+python -m app.cli --export     # enregistre les solutions dans data/scenarios/*_solutions.json
+python -m app.cli --benchmark  # compare les algorithmes sur 30 quartiers aléatoires → docs/RESULTATS.md
+```
+
+### Version de production (une seule adresse)
+
+```bash
+cd frontend && npm run build           # crée frontend/dist
+cd ../backend && uvicorn app.api.main:app
+```
+
+L'API sert alors aussi l'interface sur http://localhost:8000. Mise en ligne : [`docs/DEPLOIEMENT.md`](docs/DEPLOIEMENT.md).
 
 ## Règles de collaboration
 
-- `main` doit toujours fonctionner : une branche par tâche, par exemple `feature/2.3-plus-proche-voisin`.
+- `main` doit toujours fonctionner : une branche par tâche, par exemple `feature/mode-defi`.
 - Toute Pull Request est relue par un autre membre avant fusion, avec les tests verts.
 - Messages de commit préfixés : `feat:`, `fix:`, `test:`, `docs:`, `refactor:`, `chore:`.
 - Le contrat de données partagé est dans [`docs/CONTRAT_DONNEES.md`](docs/CONTRAT_DONNEES.md) : on ne le modifie qu'après accord de l'équipe.
 
 ## Usage de l'IA
 
-Le front-end est généré par un assistant IA sous la responsabilité de Yahya
-(consignes dans [`docs/CONSIGNES_FRONT.md`](docs/CONSIGNES_FRONT.md)).
-Les algorithmes du dossier `backend/app/algorithms/` sont écrits et expliqués par l'équipe.
+Le code de ce dépôt (algorithmes, API, interface, tests) a été écrit avec l'aide d'un
+assistant IA, sous la responsabilité de l'équipe. Chaque membre doit comprendre, relire et
+savoir expliquer à l'oral les algorithmes dont il est responsable (tableau « Équipe »).
+Les consignes données à l'IA pour l'interface sont tracées dans
+[`docs/CONSIGNES_FRONT.md`](docs/CONSIGNES_FRONT.md).
