@@ -3,11 +3,11 @@ from pathlib import Path
 
 import pytest
 
-from engine.common import is_valid_tour
-from engine.demo import main
-from engine.solvers import SOLVERS, solve
+from app.algorithms.tour import is_valid_tour
+from app.cli import main
+from app.algorithms.registry import SOLVERS, solve
 
-SCENARIOS = Path(__file__).resolve().parents[2] / "data" / "scenarios"
+SCENARIOS = Path(__file__).resolve().parents[3] / "data" / "scenarios"
 
 
 def test_solveur_inconnu():

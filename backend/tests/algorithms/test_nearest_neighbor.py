@@ -1,7 +1,7 @@
 import pytest
 
-from engine.common import is_valid_tour, tour_length
-from engine.tsp_greedy import nearest_neighbor
+from app.algorithms.tour import is_valid_tour, tour_length
+from app.algorithms.nearest_neighbor import nearest_neighbor
 from tests.helpers import line_matrix, random_points_matrix
 
 

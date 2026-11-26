@@ -1,8 +1,8 @@
 """Démo en ligne de commande : compare les solveurs sur un scénario d'exemple.
 
 Usage (depuis le dossier backend/) :
-    python -m engine.demo                      # scénario du niveau 2
-    python -m engine.demo ../data/scenarios/niveau1_distances.json
+    python -m app.cli                      # scénario du niveau 2
+    python -m app.cli ../data/scenarios/niveau1_distances.json
 """
 
 from __future__ import annotations
@@ -11,8 +11,8 @@ import json
 import sys
 from pathlib import Path
 
-from .solvers import LABELS, SOLVERS, solve
-from .tsp_exact import MAX_STUDENTS
+from app.algorithms.registry import LABELS, SOLVERS, solve
+from app.algorithms.brute_force import MAX_STUDENTS
 
 DEFAULT = Path(__file__).resolve().parents[2] / "data" / "scenarios" / "niveau2_distances.json"
 

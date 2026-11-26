@@ -10,9 +10,11 @@ from __future__ import annotations
 
 from typing import Callable
 
-from .common import Matrix, Solution
-from .tsp_exact import brute_force
-from .tsp_greedy import nearest_neighbor
+from app.domain.models import Solution
+
+from .tour import MatrixLike
+from .brute_force import brute_force
+from .nearest_neighbor import nearest_neighbor
 
 SOLVERS: dict[str, Callable[..., Solution]] = {
     "plus_proche_voisin": nearest_neighbor,
@@ -25,7 +27,7 @@ LABELS = {
 }
 
 
-def solve(algorithm: str, D: Matrix, **options) -> Solution:
+def solve(algorithm: str, D: MatrixLike, **options) -> Solution:
     """Lance l'algorithme ``algorithm`` sur la matrice ``D``."""
     try:
         solver = SOLVERS[algorithm]

@@ -1,57 +1,29 @@
-"""Socle commun à tous les solveurs TSP.
+"""Outils communs à tous les algorithmes TSP : longueur et validité d'un trajet.
 
-Version minimale écrite par Yahya pour pouvoir tester ses premiers algorithmes.
-Sdaq est responsable du socle commun : il peut l'enrichir, à condition de garder
-ces signatures (elles sont utilisées par tous les solveurs et par l'API).
+Socle minimal écrit par Yahya ; Sdaq (responsable du socle commun) peut
+l'enrichir en gardant ces signatures, utilisées par tous les algorithmes.
 
-Conventions (voir docs/CONTRAT_DONNEES.md) :
-- l'indice 0 est l'école, les indices 1..N sont les élèves ;
-- un trajet (``order``) commence et finit par l'école : [0, 3, 1, 2, 0].
+Conventions : l'indice 0 est l'école, les indices 1..N sont les élèves ; un
+trajet commence et finit par l'école : [0, 3, 1, 2, 0].
 """
 
 from __future__ import annotations
 
 import math
-from dataclasses import asdict, dataclass, field
 from typing import Sequence
 
-SCHOOL = 0
+from app.domain.models import SCHOOL
 
-Matrix = Sequence[Sequence[float]]
-
-
-@dataclass
-class Step:
-    """Une étape d'un algorithme, utilisée par l'interface pour l'animation."""
-
-    order: list[int]
-    length: float
-    note: str = ""
+MatrixLike = Sequence[Sequence[float]]
 
 
-@dataclass
-class Solution:
-    """Résultat renvoyé par n'importe quel solveur."""
-
-    algorithm: str
-    order: list[int]
-    length: float
-    exact: bool = False          # True si la solution est garantie optimale
-    explored: int = 0            # nombre de trajets ou de choix évalués
-    time_ms: float = 0.0
-    steps: list[Step] = field(default_factory=list)
-
-    def to_dict(self) -> dict:
-        return asdict(self)
-
-
-def n_students(D: Matrix) -> int:
+def n_students(D: MatrixLike) -> int:
     """Nombre d'élèves représentés dans la matrice (sans compter l'école)."""
     return len(D) - 1
 
 
-def validate_matrix(D: Matrix) -> None:
-    """Vérifie que la matrice est utilisable par un solveur, sinon lève ValueError."""
+def validate_matrix(D: MatrixLike) -> None:
+    """Vérifie que la matrice est utilisable par un algorithme, sinon lève ValueError."""
     size = len(D)
     if size == 0:
         raise ValueError("La matrice de distances est vide : il faut au moins l'école.")
@@ -69,7 +41,7 @@ def validate_matrix(D: Matrix) -> None:
             raise ValueError(f"La distance d'un point à lui-même doit être 0 (point {i}).")
 
 
-def tour_length(order: Sequence[int], D: Matrix) -> float:
+def tour_length(order: Sequence[int], D: MatrixLike) -> float:
     """Longueur totale d'un trajet : somme des distances entre points consécutifs."""
     return sum(D[a][b] for a, b in zip(order, order[1:]))
 

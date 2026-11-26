@@ -11,8 +11,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from engine.solvers import SOLVERS, solve
-from engine.tsp_exact import MAX_STUDENTS
+from app.algorithms.registry import SOLVERS, solve
+from app.algorithms.brute_force import MAX_STUDENTS
 
 SCENARIOS = Path(__file__).resolve().parents[2] / "data" / "scenarios"
 

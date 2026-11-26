@@ -2,7 +2,8 @@ import math
 
 import pytest
 
-from engine.common import Solution, is_valid_tour, tour_length, validate_matrix
+from app.algorithms.tour import is_valid_tour, tour_length, validate_matrix
+from app.domain.models import Solution
 
 # Carré de côté 1 : école en (0,0), élèves en (1,0), (1,1), (0,1)
 SQUARE = [
