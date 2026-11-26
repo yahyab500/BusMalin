@@ -33,3 +33,10 @@ def test_enregistre_les_solutions_sans_les_etapes(repo):
     assert saved["scenario_id"] == "test-mini"
     assert saved["solutions"]["x"]["length"] == 8
     assert "steps" not in saved["solutions"]["x"]
+
+
+@pytest.mark.parametrize("bad_id", ["../niveau1", "..\\niveau1", "niveau1/../../x", ""])
+def test_identifiant_dangereux_refuse(repo, bad_id):
+    with pytest.raises(ScenarioNotFoundError):
+        repo.get_scenario(bad_id)
+    assert not repo.exists(bad_id)

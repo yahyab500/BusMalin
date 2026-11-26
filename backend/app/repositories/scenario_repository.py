@@ -9,11 +9,16 @@ Fichiers de data/scenarios/ :
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 from app.domain.models import Matrix, Solution
 
 DATA_FOLDER = Path(__file__).resolve().parents[3] / "data" / "scenarios"
+
+# Un identifiant ne contient que lettres, chiffres, « - » et « _ » : impossible de
+# demander « ../../secret » pour lire un fichier en dehors de data/scenarios.
+VALID_ID = re.compile(r"^[A-Za-z0-9_-]{1,50}$")
 
 
 class ScenarioNotFoundError(LookupError):
@@ -35,7 +40,7 @@ class ScenarioRepository:
         return self._read(f"{scenario_id}.json")
 
     def exists(self, scenario_id: str) -> bool:
-        return (self.folder / f"{scenario_id}.json").exists()
+        return bool(VALID_ID.fullmatch(scenario_id)) and (self.folder / f"{scenario_id}.json").exists()
 
     def get_matrix(self, scenario_id: str) -> Matrix:
         return self._read(f"{scenario_id}_distances.json")["matrix"]
@@ -73,7 +78,8 @@ class ScenarioRepository:
         return path
 
     def _read(self, filename: str) -> dict:
+        scenario_id = filename.removesuffix(".json").removesuffix("_distances").removesuffix("_solutions")
         path = self.folder / filename
-        if not path.exists():
-            raise ScenarioNotFoundError(f"Fichier introuvable : {path}")
+        if not VALID_ID.fullmatch(scenario_id) or not path.exists():
+            raise ScenarioNotFoundError(f"Niveau introuvable : {scenario_id}")
         return json.loads(path.read_text(encoding="utf-8"))

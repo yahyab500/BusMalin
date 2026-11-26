@@ -1,3 +1,5 @@
-# Dépendances du backend
-# Ajoutez ici vos bibliothèques (ex. fastapi, uvicorn, sqlalchemy) avec leur version.
-pytest==9.1.1
+# Dépendances du backend (Python 3.11 ou plus récent)
+fastapi==0.163.2      # API web : routes, validation des requêtes, documentation /docs
+uvicorn==0.52.0       # serveur qui fait tourner l'API
+pytest==9.1.1         # tests automatiques
+httpx==0.28.1         # client HTTP utilisé par les tests de l'API (TestClient)
