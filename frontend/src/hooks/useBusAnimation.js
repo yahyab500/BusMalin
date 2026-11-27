@@ -29,7 +29,7 @@ export function useBusAnimation(nCells, resetKey) {
     const start = performance.now()
     const duration = last * MS_PER_CELL
     const tick = (now) => {
-      const progress = Math.min((now - start) / duration, 1)
+      const progress = Math.max(0, Math.min((now - start) / duration, 1))
       setT(progress * last)
       if (progress < 1) frame.current = requestAnimationFrame(tick)
     }
